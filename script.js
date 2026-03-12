@@ -3,7 +3,7 @@
   'use strict';
 
   // ⚠️ 請將下方網址替換為你的 Google Apps Script Web App 部署網址
-  const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+  const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzBpIkmEm2AhRNhFn169i6RpdvbJWx18o6bJ3VneuHumdpALBlQBs22eAXmGg-C-lMuMw/exec';
 
   const totalSteps = 5;
   let currentStep = 1;
