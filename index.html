@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="線上問卷調查系統 - 簡單、快速、美觀的問卷填寫體驗">
+  <title>線上問卷調查</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景裝飾 -->
+  <div class="bg-decoration">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- 標題區 -->
+    <header class="header">
+      <div class="logo">📋</div>
+      <h1>使用者滿意度問卷</h1>
+      <p class="subtitle">感謝您撥空填寫，您的意見是我們進步的動力！</p>
+    </header>
+
+    <!-- 進度條 -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progressText">第 1 題 / 共 5 題</div>
+    </div>
+
+    <!-- 問卷表單 -->
+    <form id="surveyForm" class="survey-form">
+      <!-- 第 1 題 -->
+      <div class="question-card active" data-step="1">
+        <div class="question-number">Q1</div>
+        <h2 class="question-title">您的姓名</h2>
+        <p class="question-desc">請輸入您的姓名或暱稱</p>
+        <div class="input-group">
+          <input type="text" id="q1" class="text-input" placeholder="請輸入姓名..." required>
+          <div class="input-line"></div>
+        </div>
+      </div>
+
+      <!-- 第 2 題 -->
+      <div class="question-card" data-step="2">
+        <div class="question-number">Q2</div>
+        <h2 class="question-title">您的年齡範圍</h2>
+        <p class="question-desc">請選擇您所屬的年齡區間</p>
+        <div class="radio-group" id="q2">
+          <label class="radio-option">
+            <input type="radio" name="age" value="18歲以下">
+            <span class="radio-custom"></span>
+            <span class="radio-label">18 歲以下</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="age" value="18-25歲">
+            <span class="radio-custom"></span>
+            <span class="radio-label">18 - 25 歲</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="age" value="26-35歲">
+            <span class="radio-custom"></span>
+            <span class="radio-label">26 - 35 歲</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="age" value="36-50歲">
+            <span class="radio-custom"></span>
+            <span class="radio-label">36 - 50 歲</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="age" value="50歲以上">
+            <span class="radio-custom"></span>
+            <span class="radio-label">50 歲以上</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 第 3 題 -->
+      <div class="question-card" data-step="3">
+        <div class="question-number">Q3</div>
+        <h2 class="question-title">整體滿意度</h2>
+        <p class="question-desc">請為我們的服務評分</p>
+        <div class="rating-group" id="q3">
+          <div class="star-rating">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+          </div>
+          <div class="rating-label" id="ratingLabel">請點選星星評分</div>
+          <input type="hidden" id="ratingValue" name="rating" value="">
+        </div>
+      </div>
+
+      <!-- 第 4 題 -->
+      <div class="question-card" data-step="4">
+        <div class="question-number">Q4</div>
+        <h2 class="question-title">您最喜歡的功能（可複選）</h2>
+        <p class="question-desc">請選擇所有適用的選項</p>
+        <div class="checkbox-group" id="q4">
+          <label class="checkbox-option">
+            <input type="checkbox" name="features" value="介面設計">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">🎨 介面設計</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="features" value="操作流暢度">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">⚡ 操作流暢度</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="features" value="功能齊全">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">🛠️ 功能齊全</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="features" value="客戶服務">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">💬 客戶服務</span>
+          </label>
+          <label class="checkbox-option">
+            <input type="checkbox" name="features" value="價格合理">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">💰 價格合理</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 第 5 題 -->
+      <div class="question-card" data-step="5">
+        <div class="question-number">Q5</div>
+        <h2 class="question-title">其他建議</h2>
+        <p class="question-desc">請告訴我們您的想法或建議</p>
+        <div class="textarea-group">
+          <textarea id="q5" class="text-area" placeholder="請在此輸入您的建議..." rows="5"></textarea>
+        </div>
+      </div>
+
+      <!-- 導航按鈕 -->
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-prev" id="btnPrev" disabled>
+          <span class="btn-icon">←</span> 上一題
+        </button>
+        <button type="button" class="btn btn-next" id="btnNext">
+          下一題 <span class="btn-icon">→</span>
+        </button>
+        <button type="submit" class="btn btn-submit" id="btnSubmit" style="display:none;">
+          提交問卷 <span class="btn-icon">✓</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- 完成畫面 -->
+    <div class="completion-screen" id="completionScreen" style="display:none;">
+      <div class="completion-icon">🎉</div>
+      <h2>感謝您的填寫！</h2>
+      <p>您的回覆已成功記錄，我們會仔細參考您的寶貴意見。</p>
+      <div class="result-summary" id="resultSummary"></div>
+      <button class="btn btn-restart" id="btnRestart">重新填寫</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
