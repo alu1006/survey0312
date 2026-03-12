@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  // ⚠️ 請將下方網址替換為你的 Google Apps Script Web App 部署網址
+  const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
   const totalSteps = 5;
   let currentStep = 1;
 
@@ -167,6 +170,26 @@
       .join('');
   }
 
+  // ===== Submit to Google Sheets =====
+  async function submitToGoogleSheets(data) {
+    if (!GOOGLE_SHEETS_URL || GOOGLE_SHEETS_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      console.warn('⚠️ 尚未設定 Google Sheets URL，資料僅記錄於 console');
+      return;
+    }
+
+    try {
+      await fetch(GOOGLE_SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      console.log('✅ 資料已送出至 Google Sheets');
+    } catch (error) {
+      console.error('❌ 送出失敗：', error);
+    }
+  }
+
   // ===== Event Listeners =====
   function setupEventListeners() {
     btnNext.addEventListener('click', () => {
@@ -184,11 +207,23 @@
       }
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validateStep(currentStep)) return;
 
+      // 顯示 loading 狀態
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = '提交中... <span class="btn-icon">⏳</span>';
+
       const data = collectResults();
+
+      // 送出到 Google Sheets
+      await submitToGoogleSheets(data);
+
+      // 恢復按鈕狀態
+      btnSubmit.disabled = false;
+      btnSubmit.innerHTML = '提交問卷 <span class="btn-icon">✓</span>';
+
       showResults(data);
 
       // Hide form, show completion
@@ -196,7 +231,6 @@
       document.querySelector('.progress-bar-container').style.display = 'none';
       completionScreen.style.display = 'block';
 
-      // Log to console (in a real app, send to server)
       console.log('📋 問卷結果：', data);
     });
 
